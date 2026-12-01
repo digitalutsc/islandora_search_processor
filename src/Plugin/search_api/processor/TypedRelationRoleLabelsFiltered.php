@@ -150,7 +150,9 @@ class TypedRelationRoleLabelsFiltered extends ProcessorPluginBase {
 
       $vals = $content_entity->get($field_config['base_field'])->getValue();
 
-      $node_field_config = FieldConfig::loadByName("node", $field_config['bundle'], $field_config['base_field']);
+      // The field's labels, translated into the item's language.
+      $node_rel_types = [];
+      $node_field_config = FieldConfig::loadByName($content_entity->getEntityTypeId(), $field_config['bundle'], $field_config['base_field']);
       if ($node_field_config) {
         $node_rel_types = $node_field_config->getSettings()["rel_types"];
 
