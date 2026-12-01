@@ -1,0 +1,5 @@
+services:
+  islandora_search_processor_test.quiet_class_loader:
+    class: Drupal\islandora_search_processor_test\EventSubscriber\QuietClassLoader
+    tags:
+      - { name: event_subscriber }

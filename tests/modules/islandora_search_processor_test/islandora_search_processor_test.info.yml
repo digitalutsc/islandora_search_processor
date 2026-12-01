@@ -1,0 +1,8 @@
+name: 'Islandora Search Processor test'
+type: module
+description: 'Loads controlled_access_terms processor classes that PHP 8.4+ deprecates, quietly, for the browser tests.'
+package: Testing
+core_version_requirement: ^10 || ^11
+hidden: true
+dependencies:
+  - islandora_search_processor:islandora_search_processor
