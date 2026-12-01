@@ -142,10 +142,10 @@ class TypedRelationRoleLabelsFiltered extends ProcessorPluginBase {
     foreach ($relevant_search_api_fields as $search_api_field) {
       $field_config = $search_api_field->getConfiguration();
 
-      // Exit if we're on the wrong bundle or the field isn't set.
+      // Skip fields of other bundles, or if the field isn't set.
       if (($content_entity->bundle() != $field_config['bundle'])
         || !$content_entity->hasField($field_config['base_field'])) {
-        return;
+        continue;
       }
 
       $vals = $content_entity->get($field_config['base_field'])->getValue();
@@ -154,9 +154,9 @@ class TypedRelationRoleLabelsFiltered extends ProcessorPluginBase {
       if ($node_field_config) {
         $node_rel_types = $node_field_config->getSettings()["rel_types"];
 
-        // If 'rel_types' is empty or not set, exit early.
+        // If 'rel_types' is empty or not set, skip the field.
         if (empty($node_rel_types)) {
-          return;
+          continue;
         }
       }
 
