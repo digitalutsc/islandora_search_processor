@@ -343,6 +343,10 @@ class LinkedAgentByType extends ProcessorPluginBase {
     if ($node->hasField('field_linked_agent') && !$node->get('field_linked_agent')->isEmpty()) {
       $vals = $node->field_linked_agent->getValue();
       foreach ($vals as $element) {
+        // Only typed relation values have a relator.
+        if (empty($element['rel_type'])) {
+          continue;
+        }
         $fields = $item->getFields(FALSE);
         $tid = $element['target_id'];
         $taxo_term = $this->entityTypeManager->getStorage('taxonomy_term')->load($tid);
