@@ -137,6 +137,7 @@ class TypedRelationRoleLabelsFiltered extends ProcessorPluginBase {
     $item_langcode = $item->getLanguage();
     $target_language = new Language(['id' => $item_langcode]);
     $languageManager = \Drupal::service('language_manager');
+    $original_language = $languageManager->getConfigOverrideLanguage();
     $languageManager->setConfigOverrideLanguage($target_language);
 
     foreach ($relevant_search_api_fields as $search_api_field) {
@@ -180,6 +181,9 @@ class TypedRelationRoleLabelsFiltered extends ProcessorPluginBase {
         }
       }
     }
+
+    // Leave the rest of the request's config in its own language.
+    $languageManager->setConfigOverrideLanguage($original_language);
   }
 
   /**
