@@ -3,3 +3,6 @@ type: module
 description: 'Islandora Search Processors'
 core_version_requirement: ^9.2 || ^10.0 || ^11
 package: 'Custom'
+dependencies:
+  - controlled_access_terms:controlled_access_terms
+  - search_api:search_api

@@ -76,7 +76,7 @@ class LinkedAgentByType extends ProcessorPluginBase {
         "ato" => "Autographer (ato)",
         "ant" => "Bibliographic antecedent (ant)",
         "bnd" => "Binder (bnd)",
-        "islandora_install_profile_demod" => "Binding designer (islandora_install_profile_demod)",
+        "bdd" => "Binding designer (bdd)",
         "blw" => "Blurb writer (blw)",
         "bkd" => "Book designer (bkd)",
         "bkp" => "Book producer (bkp)",
@@ -253,7 +253,7 @@ class LinkedAgentByType extends ProcessorPluginBase {
         "prv" => "Provider (prv)",
         "pup" => "Publication place (pup)",
         "pbl" => "Publisher (pbl)",
-        "pislandora_install_profile_demo" => "Publishing director (pislandora_install_profile_demo)",
+        "pbd" => "Publishing director (pbd)",
         "ppt" => "Puppeteer (ppt)",
         "rdd" => "Radio director (rdd)",
         "rpc" => "Radio producer (rpc)",
@@ -343,6 +343,10 @@ class LinkedAgentByType extends ProcessorPluginBase {
     if ($node->hasField('field_linked_agent') && !$node->get('field_linked_agent')->isEmpty()) {
       $vals = $node->field_linked_agent->getValue();
       foreach ($vals as $element) {
+        // Only typed relation values have a relator.
+        if (empty($element['rel_type'])) {
+          continue;
+        }
         $fields = $item->getFields(FALSE);
         $tid = $element['target_id'];
         $taxo_term = $this->entityTypeManager->getStorage('taxonomy_term')->load($tid);

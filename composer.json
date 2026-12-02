@@ -10,5 +10,8 @@
         "issues": "https://github.com/digitalutsc/islandora_search_processor/issues",
         "source": "https://github.com/digitalutsc/islandora_search_processor"
     },
-    "require": {}
+    "require": {
+        "drupal/controlled_access_terms": "^2.0",
+        "drupal/search_api": "^1.0"
+    }
 }

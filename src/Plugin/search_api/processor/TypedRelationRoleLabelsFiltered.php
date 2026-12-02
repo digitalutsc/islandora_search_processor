@@ -137,26 +137,29 @@ class TypedRelationRoleLabelsFiltered extends ProcessorPluginBase {
     $item_langcode = $item->getLanguage();
     $target_language = new Language(['id' => $item_langcode]);
     $languageManager = \Drupal::service('language_manager');
+    $original_language = $languageManager->getConfigOverrideLanguage();
     $languageManager->setConfigOverrideLanguage($target_language);
 
     foreach ($relevant_search_api_fields as $search_api_field) {
       $field_config = $search_api_field->getConfiguration();
 
-      // Exit if we're on the wrong bundle or the field isn't set.
+      // Skip fields of other bundles, or if the field isn't set.
       if (($content_entity->bundle() != $field_config['bundle'])
         || !$content_entity->hasField($field_config['base_field'])) {
-        return;
+        continue;
       }
 
       $vals = $content_entity->get($field_config['base_field'])->getValue();
 
-      $node_field_config = FieldConfig::loadByName("node", $field_config['bundle'], $field_config['base_field']);
+      // The field's labels, translated into the item's language.
+      $node_rel_types = [];
+      $node_field_config = FieldConfig::loadByName($content_entity->getEntityTypeId(), $field_config['bundle'], $field_config['base_field']);
       if ($node_field_config) {
         $node_rel_types = $node_field_config->getSettings()["rel_types"];
 
-        // If 'rel_types' is empty or not set, exit early.
+        // If 'rel_types' is empty or not set, skip the field.
         if (empty($node_rel_types)) {
-          return;
+          continue;
         }
       }
 
@@ -178,6 +181,9 @@ class TypedRelationRoleLabelsFiltered extends ProcessorPluginBase {
         }
       }
     }
+
+    // Leave the rest of the request's config in its own language.
+    $languageManager->setConfigOverrideLanguage($original_language);
   }
 
   /**
